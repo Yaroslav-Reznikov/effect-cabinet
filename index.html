@@ -293,18 +293,18 @@ function renderInput(s,i){
  const answer=(val,shown)=>{P.a[s.k]=val;P.step=i+1;save();inp.innerHTML='';bubble(msgs,esc(shown??(Array.isArray(val)?val.join(', '):val)),'u');paintPass(s.k);ask(i+1)};
  if(s.t==='text'){
   inp.innerHTML=`<form class="row"><input id="tIn" placeholder="${s.ph}" autocomplete="off" aria-label="${s.l}"><button class="btn">Отправить</button></form>${s.skip?`<div class="chips"><button class="chip" type="button" id="skp">${s.skip}</button></div>`:''}`;
-  const f=inp.querySelector('form'),ti=$('tIn');ti.focus();
+  const f=inp.querySelector('form'),ti=$('tIn');ti.focus({preventScroll:true});
   f.onsubmit=e=>{e.preventDefault();const v=ti.value.trim();if(!v){ti.focus();return}answer(v)};
   if(s.skip)$('skp').onclick=()=>answer(s.skip);}
  else if(s.t==='one'){
   inp.innerHTML=`<div class="chips">${s.o.map(o=>`<button class="chip" type="button">${o}</button>`).join('')}${s.other?`<button class="chip" type="button" data-o="1">${s.other}…</button>`:''}</div>`;
   inp.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(b.dataset.o){inp.innerHTML=`<form class="row"><input id="oIn" placeholder="Опишите сферу" aria-label="Сфера"><button class="btn">Отправить</button></form>`;$('oIn').focus();inp.querySelector('form').onsubmit=e=>{e.preventDefault();const v=$('oIn').value.trim();if(v)answer(v)};return}answer(b.textContent)});
-  inp.querySelector('.chip').focus();}
+  inp.querySelector('.chip').focus({preventScroll:true});}
  else{
   const sel=new Set();
   inp.innerHTML=`<div class="chips">${s.o.map(o=>`<button class="chip" type="button" aria-pressed="false">${o}</button>`).join('')}</div><div><button class="btn" id="mOk" disabled>Готово</button></div>`;
   inp.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const t=b.textContent;sel.has(t)?sel.delete(t):sel.add(t);b.setAttribute('aria-pressed',sel.has(t));$('mOk').disabled=!sel.size});
-  $('mOk').onclick=()=>answer([...sel]);inp.querySelector('.chip').focus();}}
+  $('mOk').onclick=()=>answer([...sel]);inp.querySelector('.chip').focus({preventScroll:true});}}
 function finish(){
  const a=P.a;P.done=true;save();
  const link=location.href.split('#')[0]+'#cabinet';
