@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EFFECT OS · Кабинет роста</title>
+<meta name="claude:search" content="Личный кабинет роста бизнеса: ИИ-агент в чате задаёт вопросы о компании и заполняет паспорт, затем собственник выбирает направления развития (быстрые продажи, сила бренда, сильный продукт), собирает план из инструментов, видит прогноз показателей и получает готовое техническое задание. Строгий тёмный интерфейс с золотыми акцентами, похож на SaaS-конфигуратор или онбординг CRM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E0E10;--c1:#16161A;--c2:#1D1C21;--ln:#2A2830;--ln2:#3A3640;--g:#E0B354;--g2:#3A2F18;--t1:#F2EFE8;--t2:#C2BDB3;--t3:#8C877E;--ok:#7FD6A4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{min-height:46px;padding:11px 20px;border:1px solid var(--g);background:var(--g);color:#16120a;font-weight:700;border-radius:10px;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--g)}
+.btn.quiet{background:transparent;border-color:var(--ln2);color:var(--t2);font-weight:600}
+.muted{color:var(--t3);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--ln);background:rgba(14,14,16,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:6px;color:var(--g);font-size:19px}
+.prod{font-size:14px;color:var(--t2);border-left:1px solid var(--ln2);padding-left:16px}
+.top .sp{flex:1}
+.top a{color:var(--t3);font-size:14px;text-decoration:none}
+.top a:hover{color:var(--g)}
+.who{font-size:14px;color:var(--t2)}
+.who b{color:var(--t1)}
+</style>
+<header class="top"><div class="wrap">
+  <span class="logo">EFFECT</span><span class="prod">OS · Кабинет роста</span>
+  <span class="sp"></span>
+  <span class="who" id="who"></span>
+  <a href="https://yaroslav-reznikov.github.io/effect-arcade/" target="_blank" rel="noopener">Игровая версия ↗</a>
+</div></header>
+
+<style>
+#onb{padding:28px 0 48px}
+.onbH{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.onbH h1{font-size:clamp(28px,4vw,44px);font-weight:800;max-width:18ch}
+.onbH h1 em{font-style:normal;color:var(--g)}
+.onbH p{max-width:46ch;color:var(--t2);margin:0}
+.onbG{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+@media(max-width:880px){.onbG{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--c1);border:1px solid var(--ln);border-radius:16px}
+.chat{display:flex;flex-direction:column;height:min(74vh,680px)}
+.chatH{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--ln)}
+.ava{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5d48a,#b5862c);display:grid;place-items:center;color:#16120a;font-weight:800;font-size:15px;flex:none}
+.chatH b{display:block;font-size:15px}
+.chatH span{font-size:13px;color:var(--ok)}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m{max-width:84%;padding:11px 15px;border-radius:14px;font-size:15.5px;animation:in .25s ease-out}
+.m.a{background:var(--c2);border:1px solid var(--ln);border-top-left-radius:4px;align-self:flex-start}
+.m.u{background:var(--g2);border:1px solid #5a4824;color:#f7e7c4;border-top-right-radius:4px;align-self:flex-end}
+.m.typing{color:var(--t3)}
+.m .act{margin-top:10px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.inp{border-top:1px solid var(--ln);padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:8px 14px;border-radius:20px;border:1px solid var(--ln2);background:transparent;color:var(--t1);font-size:14.5px}
+.chip:hover{border-color:var(--g)}
+.chip[aria-pressed=true]{background:var(--g2);border-color:var(--g);color:#f7e7c4}
+.row{display:flex;gap:10px}
+.row input{flex:1;min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--ln2);background:var(--bg);font-size:16px}
+.row input:focus{border-color:var(--g);outline:none}
+.pass{padding:20px}
+.pass h2{font-size:18px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pass h2 span{font-size:13px;color:var(--g);font-weight:600}
+.pbar{height:6px;background:var(--c2);border-radius:3px;margin:12px 0 16px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--g);transition:width .5s}
+.pf{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pf li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14.5px}
+.pf li:last-child{border:0}
+.pf .k{color:var(--t3)}
+.pf .v{color:var(--t1);font-weight:600}
+.pf .v.e{color:var(--ln2);font-weight:400}
+.pf li.new .v{animation:fill .9s}
+@keyframes fill{from{color:var(--g)}}
+.passN{margin:14px 0 0;font-size:13px;color:var(--t3)}
+</style>
+<main id="onb" class="wrap" hidden>
+  <div class="onbH">
+    <h1>Подключение к&nbsp;<em>кабинету роста</em></h1>
+    <p>ИИ-агент EFFECT задаст несколько вопросов о бизнесе и сам заполнит паспорт компании. Дальше в кабинете Вы соберёте план развития — он станет техническим заданием для команды.</p>
+  </div>
+  <div class="onbG">
+    <section class="panel chat" aria-label="Диалог с ИИ-агентом">
+      <div class="chatH"><div class="ava">E</div><div><b>ИИ-агент EFFECT</b><span>● онлайн</span></div></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="inp" id="inp"></div>
+    </section>
+    <aside class="panel pass" aria-label="Паспорт компании">
+      <h2>Паспорт компании <span id="passPct">0%</span></h2>
+      <div class="pbar"><i id="passBar" style="width:0"></i></div>
+      <ul class="pf" id="pf"></ul>
+      <p class="passN">Заполняется автоматически по ходу диалога.</p>
+    </aside>
+  </div>
+</main>
+
+<style>
+#cab{padding:26px 0 60px}
+.cabH{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;margin-bottom:20px}
+.cabH h1{font-size:clamp(26px,3.6vw,40px);font-weight:800}
+.cabH p{margin:6px 0 0;color:var(--t2)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.steps button{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--c1);color:var(--t2);font-weight:600;font-size:15px}
+.steps button i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1px solid var(--ln2);display:grid;place-items:center;font-size:13px}
+.steps button[aria-current=step]{border-color:var(--g);color:var(--t1)}
+.steps button[aria-current=step] i,.steps button.ok i{background:var(--g);border-color:var(--g);color:#16120a}
+.cabG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:20px;align-items:start}
+@media(max-width:980px){.cabG{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:84px;display:grid;gap:16px}
+@media(max-width:980px){.side{position:static}}
+.idx{padding:20px}
+.idx h3{font-size:15px;font-weight:600;color:var(--t2)}
+.idxN{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px}
+.idxN .a{font-size:24px;color:var(--t3);font-weight:700}
+.idxN .ar{color:var(--t3)}
+.idxN .b{font-size:54px;font-weight:800;color:var(--g);line-height:1}
+.idxN .d{font-size:15px;color:var(--ok);font-weight:700}
+.mt{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}
+.mt li{font-size:13.5px;color:var(--t2)}
+.mt .tr{height:6px;background:var(--c2);border-radius:3px;position:relative;margin-top:4px;overflow:hidden}
+.mt .tr i{position:absolute;inset:0 auto 0 0;background:var(--g);border-radius:3px;transition:width .6s}
+.mt .tr s{position:absolute;inset:0 auto 0 0;background:#55504a;border-radius:3px}
+.mt .hd{display:flex;justify-content:space-between;gap:8px}
+.mt .hd b{color:var(--t1);font-weight:600}
+.syn{margin-top:12px;font-size:13.5px;color:var(--g);display:none}
+.mine{padding:18px 20px}
+.mine h3{font-size:15px;font-weight:600;color:var(--t2);display:flex;justify-content:space-between}
+.mine ul{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;font-size:14px}
+.mine li{display:flex;gap:8px}
+.mine li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g);margin-top:8px;flex:none}
+.mine .btn{width:100%}
+</style>
+<main id="cab" class="wrap" hidden>
+  <div class="cabH"><div><h1 id="cabT">Кабинет роста</h1><p id="cabS"></p></div><button class="btn quiet" id="reset">Начать заново</button></div>
+  <nav class="steps" id="steps" aria-label="Шаги"></nav>
+  <div class="cabG">
+    <section id="view"></section>
+    <aside class="side">
+      <div class="panel idx" aria-live="polite">
+        <h3>Индекс здоровья коммерции</h3>
+        <div class="idxN"><span class="a" id="ixA">0</span><span class="ar">→</span><span class="b" id="ixB">0</span><span class="d" id="ixD"></span></div>
+        <div class="muted">Серым — сейчас, золотым — с выбранным планом</div>
+        <ul class="mt" id="mt"></ul>
+        <div class="syn" id="syn">Направления связаны в одну систему: +15% к эффекту</div>
+        <p class="muted" style="margin:12px 0 0">Модельная оценка по ответам анкеты. Точные цифры посчитаем на разборе.</p>
+      </div>
+      <div class="panel mine"><h3>Мой план <span id="cnt">0</span></h3><ul id="mineL"></ul><button class="btn" id="toPlan">Собрать ТЗ</button></div>
+    </aside>
+  </div>
+</main>
+
+<style>
+.vh{margin:0 0 6px;font-size:22px;font-weight:700}
+.vp{margin:0 0 18px;color:var(--t2);max-width:68ch}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.dir{text-align:left;padding:20px;border-radius:16px;border:1px solid var(--ln);background:var(--c1);display:flex;flex-direction:column;gap:10px;transition:border-color .2s,background .2s}
+.dir:hover{border-color:var(--ln2)}
+.dir[aria-pressed=true]{border-color:var(--g);background:linear-gradient(180deg,#221d12,var(--c1))}
+.dir .ic{width:44px;height:44px;border-radius:12px;background:var(--c2);display:grid;place-items:center}
+.dir[aria-pressed=true] .ic{background:var(--g2)}
+.dir h3{font-size:19px;font-weight:700}
+.dir p{margin:0;color:var(--t2);font-size:15px}
+.dir .gr{font-size:13px;color:var(--t3)}
+.dir .ck{margin-top:auto;font-size:14px;font-weight:700;color:var(--g)}
+.dir.all{border-style:dashed}
+.grp{margin:24px 0 10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.grp h3{font-size:17px;font-weight:700}
+.grp span{font-size:14px;color:var(--t3)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.tool{padding:18px;border-radius:14px;border:1px solid var(--ln);background:var(--c1);display:flex;flex-direction:column;gap:8px}
+.tool.on{border-color:var(--g)}
+.tool h4{margin:0;font-size:16.5px;font-weight:700;line-height:1.3}
+.tool p{margin:0;font-size:14.5px;color:var(--t2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;padding:3px 9px;border-radius:12px;background:var(--c2);color:var(--t2)}
+.tag.rec{background:var(--g2);color:#f7e7c4}
+.tool .bt{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.tool .bt .btn{min-height:42px;padding:8px 14px;font-size:14px}
+.tool.on .add{background:transparent;color:var(--g)}
+.empty{padding:28px;border:1px dashed var(--ln2);border-radius:14px;color:var(--t2)}
+.nav{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+</style>
+
+<style>
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:22px}
+.st{padding:16px 18px;border-radius:14px;background:var(--c1);border:1px solid var(--ln)}
+.st b{display:block;font-size:13px;color:var(--g);font-weight:700;margin-bottom:2px}
+.st h4{margin:0 0 8px;font-size:16px}
+.st ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--t2)}
+.st .none{font-size:14px;color:var(--t3)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:22px}
+.form label{display:grid;gap:6px;font-size:14px;color:var(--t2)}
+.form select,.form textarea{min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--ln2);background:var(--bg);font-size:16px}
+.form textarea{min-height:90px;resize:vertical}
+.form .full{grid-column:1/-1}
+.tz{background:#f4f1ea;color:#1b1916;border-radius:14px;padding:clamp(18px,3vw,32px);font-size:15px}
+.tz h3{font-size:20px;font-weight:800;margin-bottom:4px}
+.tz .sub{color:#6d675c;font-size:13.5px;margin-bottom:16px}
+.tz h4{margin:18px 0 6px;font-size:14px;font-weight:800;color:#8a6516}
+.tz ul{margin:0;padding-left:18px}
+.tz table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tz td{padding:5px 0;border-bottom:1px solid #e0dacd;vertical-align:top}
+.tz td:first-child{color:#6d675c;width:38%;padding-right:12px}
+.send{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.note{font-size:14px;color:var(--ok)}
+</style>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:40;background:rgba(5,5,8,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.on{display:flex}
+.dlg .panel{width:min(560px,100%);max-height:90vh;display:flex;flex-direction:column}
+.dlg .chat{height:min(80vh,620px)}
+.dlg .x{margin-left:auto;background:none;border:0;color:var(--t2);font-size:22px;min-width:44px;min-height:44px}
+.demoN{font-size:12.5px;color:var(--t3);padding:8px 18px 0}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="Демо-диалог ИИ-продавца"><div class="panel chat">
+  <div class="chatH"><div class="ava">A</div><div><b id="dT">ИИ-продавец</b><span>● демо: так агент ответит Вашему клиенту</span></div><button class="x" id="dX" aria-label="Закрыть">×</button></div>
+  <div class="demoN">Напишите как клиент — агент поведёт диалог в Вашей нише.</div>
+  <div class="msgs" id="dM"></div>
+  <div class="inp"><form class="row" id="dF"><input id="dI" placeholder="Например: сколько стоит?" autocomplete="off"><button class="btn">Отправить</button></form></div>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY='effect-cabinet-v1';
+let P;try{P=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+P=P||{a:{},done:false,dirs:[],plan:[],start:'',wish:'',step:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+
+/* ===== Справочники ===== */
+const SPH=[
+ {id:'log',n:'Логистика и карго',note:'В логистике деньги чаще всего теряются на скорости: клиент пишет сразу в три компании и уходит к той, что первой прислала расчёт.',
+  demo:['Здравствуйте! Подскажите, что везём и примерный вес или объём груза?','Понял. Из какого города Китая забираем и куда доставка? Нужен ли выкуп товара у поставщика?','Спасибо! Ставку рассчитаю под Ваш груз — расчёт придёт в течение 15 минут. Удобнее получить его в WhatsApp или Telegram?']},
+ {id:'rep',n:'Ремонт и строительство',note:'В ремонте главное — довести заявку до замера и не потерять клиента за 2–3 месяца сделки.',
+  demo:['Здравствуйте! Подскажите, какой объект: квартира в новостройке или вторичка, и какая площадь?','Какой ремонт планируете — косметический, капитальный или по дизайн-проекту? Когда хотите начать?','Отлично. Предлагаю бесплатный выезд замерщика: есть окна в четверг в 11:00 и в субботу в 14:00. Какое удобнее?']},
+ {id:'med',n:'Медицина и стоматология',note:'В клиниках обычно теряются звонки в нерабочее время и пациенты между консультацией и планом лечения.',
+  demo:['Здравствуйте! Подскажите, что беспокоит или какая услуга интересует?','Понимаю. Вы уже были у нас или обращаетесь впервые?','Записываю Вас на консультацию: ближайшие окна — завтра в 10:30 или в 17:00. Какое удобнее? Накануне пришлю напоминание.']},
+ {id:'b2b',n:'Оптовые продажи B2B',note:'В опте всё держится на менеджерах — важно, чтобы клиенты и история сделок оставались в компании, а не в их телефонах.',
+  demo:['Здравствуйте! Подскажите, какую продукцию и в каком объёме рассматриваете?','Закупаете для своего производства или для перепродажи? В какой регион поставка?','Спасибо. Подготовлю коммерческое предложение с оптовыми ценами и пришлю сегодня до 18:00. Куда удобнее: почта или мессенджер?']},
+ {id:'srv',n:'Услуги для бизнеса',note:'В услугах для бизнеса решают скорость первого касания и понятный оффер.',
+  demo:['Здравствуйте! Подскажите, какую задачу сейчас решаете в компании?','Понял. Сколько у Вас сотрудников и как эта задача решается сейчас?','Спасибо! Предлагаю 20-минутный созвон — покажем решение на Вашем примере. Удобно завтра в 11:00 или в 15:00?']},
+ {id:'edu',n:'Обучение и онлайн-школы',note:'В обучении многое решает скорость обработки заявок после вебинаров и дожим тех, кто «подумает».',
+  demo:['Здравствуйте! Вы оставляли заявку на курс — подскажите, какую цель хотите достичь обучением?','Отлично. Какой у Вас сейчас уровень и сколько времени в неделю готовы уделять?','Под Вашу цель подходит основной поток — старт через неделю. Забронировать место?']},
+ {id:'prod',n:'Производство',note:'На производстве длинный цикл сделки — важно, чтобы ни одно КП не зависало без следующего шага.',
+  demo:['Здравствуйте! Подскажите, какая продукция интересует и примерный объём партии?','Нужна стандартная позиция или изготовление по Вашим чертежам? Какие сроки поставки?','Спасибо! Передаю инженеру на расчёт — КП пришлю сегодня до 18:00. Куда удобнее отправить?']}];
+const sph=()=>SPH.find(s=>s.n===P.a.sphere)||{id:'oth',n:P.a.sphere,note:'Понял, учту специфику Вашей ниши.',demo:SPH[4].demo};
+const PAINS=['Теряем заявки','Долго отвечаем клиентам','Низкая конверсия в сделку','Не вижу цифр бизнеса','Всё держится на менеджерах','Мало заявок','Нас мало знают','Низкая маржа'];
+
+const STEPS=[
+ {k:'name',l:'Контакт',t:'text',ph:'Ваше имя',q:()=>'Здравствуйте! Я ИИ-агент EFFECT. За пару минут соберу паспорт Вашего бизнеса и открою личный кабинет роста. Как к Вам обращаться?'},
+ {k:'company',l:'Компания',t:'text',ph:'Название компании',q:a=>`${esc(a.name)}, приятно познакомиться. Как называется Ваша компания?`},
+ {k:'site',l:'Сайт',t:'text',ph:'site.ru',skip:'Сайта нет',q:()=>'Есть сайт? Пришлите ссылку — посмотрим, как Вы сейчас принимаете заявки.'},
+ {k:'sphere',l:'Сфера',t:'one',o:SPH.map(s=>s.n),other:'Другое',q:()=>'Чем занимается компания?'},
+ {k:'managers',l:'Отдел продаж',t:'one',o:['Продаю сам','1–2 менеджера','3–5 менеджеров','6–15 менеджеров','Больше 15'],q:()=>sph().note+' Сколько человек сейчас в продажах?'},
+ {k:'leads',l:'Заявок в месяц',t:'one',o:['До 50','50–200','200–1000','Больше 1000'],q:()=>'Сколько заявок приходит в месяц, примерно?'},
+ {k:'sources',l:'Источники',t:'multi',o:['Реклама','Сайт','Мессенджеры','Авито и маркетплейсы','Сарафан и рекомендации','Холодные продажи'],q:()=>'Откуда приходят клиенты? Можно выбрать несколько.'},
+ {k:'crm',l:'Учёт клиентов',t:'one',o:['amoCRM','Битрикс24','Другая CRM','Excel и таблицы','В мессенджерах и в голове'],q:()=>'Где сейчас ведёте клиентов?'},
+ {k:'check',l:'Средний чек',t:'one',o:['До 50 тыс. ₽','50–300 тыс. ₽','300 тыс. – 1 млн ₽','Больше 1 млн ₽'],q:a=>(/CRM|amo|Битрикс/.test(a.crm)?'Хорошо, CRM уже есть — будем строить на ней.':'Понял: значит, часть клиентов живёт в телефонах менеджеров — это учтём в первую очередь.')+' Какой средний чек сделки?'},
+ {k:'pains',l:'Что болит',t:'multi',o:PAINS,q:()=>'Что сейчас болит сильнее всего? Отметьте всё, что узнаёте.'},
+ {k:'contact',l:'Куда прислать',t:'text',ph:'@username, телефон или почта',q:()=>'Последний вопрос: куда прислать ссылку на кабинет? Telegram, WhatsApp или почта.'}];
+
+/* ===== Онбординг ===== */
+const msgs=$('msgs'),inp=$('inp');
+function bubble(box,html,who){const d=document.createElement('div');d.className='m '+who;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+function agentSay(box,html,cb){const t=bubble(box,'Печатает…','a typing');setTimeout(()=>{t.className='m a';t.innerHTML=html;box.scrollTop=box.scrollHeight;cb&&cb()},reduce?0:650)}
+function paintPass(flash){
+ const f=STEPS.filter(s=>s.k!=='name');
+ $('pf').innerHTML=STEPS.map(s=>{const v=P.a[s.k];const t=Array.isArray(v)?v.join(', '):v;return`<li class="${flash===s.k?'new':''}"><span class="k">${s.l}</span><span class="v ${t?'':'e'}">${t?esc(t):'—'}</span></li>`}).join('');
+ const n=STEPS.filter(s=>P.a[s.k]&&String(P.a[s.k]).length).length,pc=Math.round(n/STEPS.length*100);
+ $('passPct').textContent=pc+'%';$('passBar').style.width=pc+'%';}
+function ask(i){
+ if(i>=STEPS.length)return finish();
+ const s=STEPS[i];
+ agentSay(msgs,s.q(P.a),()=>renderInput(s,i));}
+function renderInput(s,i){
+ const answer=(val,shown)=>{P.a[s.k]=val;P.step=i+1;save();inp.innerHTML='';bubble(msgs,esc(shown??(Array.isArray(val)?val.join(', '):val)),'u');paintPass(s.k);ask(i+1)};
+ if(s.t==='text'){
+  inp.innerHTML=`<form class="row"><input id="tIn" placeholder="${s.ph}" autocomplete="off" aria-label="${s.l}"><button class="btn">Отправить</button></form>${s.skip?`<div class="chips"><button class="chip" type="button" id="skp">${s.skip}</button></div>`:''}`;
+  const f=inp.querySelector('form'),ti=$('tIn');ti.focus();
+  f.onsubmit=e=>{e.preventDefault();const v=ti.value.trim();if(!v){ti.focus();return}answer(v)};
+  if(s.skip)$('skp').onclick=()=>answer(s.skip);}
+ else if(s.t==='one'){
+  inp.innerHTML=`<div class="chips">${s.o.map(o=>`<button class="chip" type="button">${o}</button>`).join('')}${s.other?`<button class="chip" type="button" data-o="1">${s.other}…</button>`:''}</div>`;
+  inp.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(b.dataset.o){inp.innerHTML=`<form class="row"><input id="oIn" placeholder="Опишите сферу" aria-label="Сфера"><button class="btn">Отправить</button></form>`;$('oIn').focus();inp.querySelector('form').onsubmit=e=>{e.preventDefault();const v=$('oIn').value.trim();if(v)answer(v)};return}answer(b.textContent)});
+  inp.querySelector('.chip').focus();}
+ else{
+  const sel=new Set();
+  inp.innerHTML=`<div class="chips">${s.o.map(o=>`<button class="chip" type="button" aria-pressed="false">${o}</button>`).join('')}</div><div><button class="btn" id="mOk" disabled>Готово</button></div>`;
+  inp.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const t=b.textContent;sel.has(t)?sel.delete(t):sel.add(t);b.setAttribute('aria-pressed',sel.has(t));$('mOk').disabled=!sel.size});
+  $('mOk').onclick=()=>answer([...sel]);inp.querySelector('.chip').focus();}}
+function finish(){
+ const a=P.a;P.done=true;save();
+ const link=location.href.split('#')[0]+'#cabinet';
+ agentSay(msgs,`Спасибо, ${esc(a.name)}! Паспорт «${esc(a.company)}» готов. Главное, что вижу: ${esc((a.pains||[]).slice(0,2).join(' и ').toLowerCase()||'есть точки роста')}.`,()=>
+  agentSay(msgs,`Ваш кабинет роста создан и сохранён в этом браузере: <span style="color:var(--g)">${esc(link)}</span>. В кабинете Вы выберете направления развития и соберёте план — он станет ТЗ для команды EFFECT.<div class="act"><button class="btn" id="goCab">Открыть кабинет →</button></div>`,()=>{$('goCab').onclick=()=>{location.hash='cabinet'};$('goCab').focus()}));}
+function startOnb(){
+ msgs.innerHTML='';inp.innerHTML='';paintPass();
+ // восстановить ответы, если начали
+ for(let i=0;i<P.step;i++){const s=STEPS[i];bubble(msgs,s.q(P.a),'a');const v=P.a[s.k];bubble(msgs,esc(Array.isArray(v)?v.join(', '):v),'u')}
+ if(P.done)finish();else ask(P.step);}
+
+/* ===== Модель ===== */
+const MET=[{id:'speed',n:'Скорость реакции на заявку'},{id:'conv',n:'Конверсия в сделку'},{id:'keep',n:'Сохранность заявок'},{id:'flow',n:'Поток заявок'},{id:'cac',n:'Эффективность привлечения'},{id:'brand',n:'Доверие к бренду'},{id:'check',n:'Средний чек и допродажи'},{id:'margin',n:'Маржинальность'},{id:'ctrl',n:'Управляемость: цифры и контроль'}];
+const PAINFX={'Теряем заявки':{keep:-.22},'Долго отвечаем клиентам':{speed:-.24},'Низкая конверсия в сделку':{conv:-.2},'Не вижу цифр бизнеса':{ctrl:-.24},'Всё держится на менеджерах':{ctrl:-.1,conv:-.08,keep:-.08},'Мало заявок':{flow:-.22,cac:-.08},'Нас мало знают':{brand:-.22,flow:-.06},'Низкая маржа':{margin:-.22,check:-.08}};
+const DIRS=[
+ {id:'sales',n:'Быстрые продажи',t:'Больше сделок из тех заявок, что уже есть: скорость ответа, контроль менеджеров, конверсия.',gr:'Скорость, конверсия, сохранность заявок',ic:'M4 20 L10 12 L14 16 L20 6 M15 6 H20 V11'},
+ {id:'brand',n:'Сила бренда',t:'Клиенты приходят тёплыми и доверяют Вам ещё до первого звонка.',gr:'Доверие, поток заявок, цена привлечения',ic:'M12 3 L14.6 9 L21 9.5 L16 13.6 L17.6 20 L12 16.5 L6.4 20 L8 13.6 L3 9.5 L9.4 9 Z'},
+ {id:'product',n:'Сильный продукт',t:'Выше средний чек и маржа: продукт, который легче продавать и докупать.',gr:'Средний чек, маржа, конверсия',ic:'M12 3 L20 7.5 V16.5 L12 21 L4 16.5 V7.5 Z M4 7.5 L12 12 L20 7.5 M12 12 V21'}];
+const T=[
+ {id:'crm',d:'base',st:1,n:'CRM: воронка, этапы, автозадачи',t:'Каждая заявка и сделка в одной системе: этапы, ответственные, автоматические задачи и напоминания.',e:{keep:.5,ctrl:.5,conv:.15},p:['Теряем заявки','Всё держится на менеджерах','Не вижу цифр бизнеса']},
+ {id:'dash',d:'base',st:1,n:'Сводка собственнику',t:'Ключевые цифры каждое утро в Telegram: заявки, сделки, выручка, просрочки.',e:{ctrl:.6},p:['Не вижу цифр бизнеса']},
+ {id:'ai',d:'sales',st:2,n:'ИИ-продавец 24/7',t:'Отвечает на заявки за минуту в мессенджерах и на сайте, квалифицирует и записывает на встречу. Запуск — около 1,5 недели.',e:{speed:1.4,keep:.5,conv:.25},p:['Долго отвечаем клиентам','Теряем заявки'],demo:1},
+ {id:'tel',d:'sales',st:1,n:'Единая телефония и мессенджеры',t:'Звонки, WhatsApp и Telegram в одном окне, с записью разговоров и привязкой к сделке.',e:{keep:.45,speed:.3,ctrl:.2},p:['Теряем заявки','Всё держится на менеджерах']},
+ {id:'scr',d:'sales',st:1,n:'Скрипты и регламент продаж',t:'Единый маршрут клиента от первого касания до оплаты, отработка возражений.',e:{conv:.45,check:.15},p:['Низкая конверсия в сделку','Всё держится на менеджерах']},
+ {id:'qa',d:'sales',st:2,n:'Контроль качества звонков',t:'ИИ проверяет каждый разговор по чек-листу, руководитель получает разбор ошибок.',e:{conv:.3,ctrl:.3},p:['Низкая конверсия в сделку','Всё держится на менеджерах']},
+ {id:'re',d:'sales',st:2,n:'Реанимация базы',t:'Агент возвращает старых клиентов и тех, кто отказался, персональными сообщениями.',e:{flow:.35,cac:.35,conv:.1},p:['Мало заявок']},
+ {id:'lead',d:'sales',st:3,n:'Лидогенерация и перехват спроса',t:'Реклама и выход на тех, кто уже ищет услугу у конкурентов.',e:{flow:.6,cac:.2},p:['Мало заявок']},
+ {id:'cont',d:'brand',st:3,n:'Контент-завод',t:'Регулярные видео с цифровым двойником собственника и посты для соцсетей — без еженедельных съёмок.',e:{brand:.5,flow:.25,cac:.15},p:['Нас мало знают','Мало заявок']},
+ {id:'own',d:'brand',st:3,n:'Личный бренд собственника',t:'Позиционирование, экспертные темы и выступления: клиенты идут «к Вам», а не «к кому-то».',e:{brand:.45,check:.15,conv:.1},p:['Нас мало знают']},
+ {id:'rep',d:'brand',st:2,n:'Отзывы и репутация',t:'Сбор отзывов после сделки и работа с рейтингом на картах и площадках.',e:{brand:.4,conv:.15},p:['Нас мало знают','Низкая конверсия в сделку']},
+ {id:'case',d:'brand',st:3,n:'Кейсы и упаковка',t:'Истории клиентов с цифрами для сайта, КП и переговоров.',e:{brand:.3,conv:.2,check:.1},p:['Низкая конверсия в сделку']},
+ {id:'site',d:'brand',st:2,n:'Сайт с ИИ-консультантом',t:'Страница под Ваш оффер и консультант, который отвечает посетителям и собирает контакты.',e:{flow:.3,speed:.3,brand:.15},p:['Мало заявок','Долго отвечаем клиентам']},
+ {id:'voc',d:'product',st:2,n:'ИИ-анализ диалогов с клиентами',t:'Что спрашивают, чего боятся и почему уходят — по всем перепискам и звонкам.',e:{conv:.2,margin:.15,check:.2},p:['Низкая конверсия в сделку']},
+ {id:'off',d:'product',st:3,n:'Оффер и продуктовая линейка',t:'Понятные пакеты: входной продукт, основной и премиум.',e:{check:.45,conv:.2,margin:.2},p:['Низкая маржа','Низкая конверсия в сделку']},
+ {id:'unit',d:'product',st:3,n:'Юнит-экономика и маржа',t:'Маржа по каждому продукту и сделке: видно, что продавать в первую очередь.',e:{margin:.55,ctrl:.2},p:['Низкая маржа','Не вижу цифр бизнеса']},
+ {id:'an',d:'product',st:3,n:'Сквозная аналитика',t:'Путь от рекламного рубля до оплаты: какие каналы окупаются.',e:{cac:.5,ctrl:.3,margin:.1},p:['Не вижу цифр бизнеса','Мало заявок']},
+ {id:'ups',d:'product',st:3,n:'Допродажи и повторные продажи',t:'Сценарии касаний после сделки: сервис, дополнительные услуги, повторная покупка.',e:{check:.4,margin:.15,flow:.1},p:['Низкая маржа']}];
+const TID=Object.fromEntries(T.map(t=>[t.id,t]));
+const MN=Object.fromEntries(MET.map(m=>[m.id,m.n]));
+function base(){const s={};MET.forEach(m=>s[m.id]=.42);
+ (P.a.pains||[]).forEach(p=>{const fx=PAINFX[p]||{};for(const k in fx)s[k]+=fx[k]});
+ if(/Excel|голове/.test(P.a.crm||'')){s.ctrl-=.12;s.keep-=.08}
+ if(P.a.managers==='Продаю сам')s.speed-=.08;
+ for(const k in s)s[k]=Math.min(.7,Math.max(.08,s[k]));return s}
+const synergy=()=>{const ds=new Set(P.plan.map(id=>TID[id].d).filter(d=>d!=='base'));return ds.size>=2?1.15:1};
+function proj(){const b=base(),G={};MET.forEach(m=>G[m.id]=0);P.plan.forEach(id=>{const e=TID[id].e;for(const k in e)G[k]+=e[k]});
+ const k=synergy(),s={};MET.forEach(m=>s[m.id]=b[m.id]+(1-b[m.id])*(1-Math.exp(-G[m.id]*.75*k)));return{b,s}}
+const ix=s=>Math.round(MET.reduce((a,m)=>a+s[m.id],0)/MET.length*100);
+const isRec=t=>t.p.some(p=>(P.a.pains||[]).includes(p));
+
+/* ===== Кабинет ===== */
+const SN=['Направления','Инструменты','План и ТЗ'];
+function paintSide(){
+ const{b,s}=proj();const A=ix(b),B=ix(s);
+ $('ixA').textContent=A;$('ixB').textContent=B;$('ixD').textContent=B>A?'+'+(B-A):'';
+ $('mt').innerHTML=MET.map(m=>`<li><div class="hd"><span>${m.n}</span><b>${Math.round(s[m.id]*100)}</b></div><div class="tr"><i style="width:${s[m.id]*100}%"></i><s style="width:${b[m.id]*100}%"></s></div></li>`).join('');
+ $('syn').style.display=synergy()>1?'block':'none';
+ $('cnt').textContent=P.plan.length;
+ $('mineL').innerHTML=P.plan.length?P.plan.map(id=>`<li>${TID[id].n}</li>`).join(''):'<li style="color:var(--t3)">Пока пусто — добавьте инструменты</li>';}
+function paintSteps(){$('steps').innerHTML=SN.map((n,i)=>`<button data-st="${i}" ${P.view===i?'aria-current="step"':''} class="${i<(P.view||0)?'ok':''}"><i>${i+1}</i>${n}</button>`).join('')}
+const icon=d=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E0B354" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+function vDirs(){
+ const all=P.dirs.length===3;
+ return`<h2 class="vh">Куда хотите расти?</h2><p class="vp">Выберите одно или несколько направлений. Под них подберём инструменты — с учётом того, что Вы рассказали агенту.</p>
+ <div class="dirs">${DIRS.map(d=>`<button class="dir" data-dir="${d.id}" aria-pressed="${P.dirs.includes(d.id)}"><span class="ic">${icon(d.ic)}</span><h3>${d.n}</h3><p>${d.t}</p><span class="gr">Растут: ${d.gr.toLowerCase()}</span><span class="ck">${P.dirs.includes(d.id)?'✓ Выбрано':'Выбрать'}</span></button>`).join('')}
+ <button class="dir all" data-dir="all" aria-pressed="${all}"><span class="ic">${icon('M4 12 H20 M12 4 V20')}</span><h3>Всё сразу</h3><p>Продажи, бренд и продукт работают как одна система — эффект сильнее, чем от каждого по отдельности.</p><span class="gr">Растёт всё</span><span class="ck">${all?'✓ Выбрано':'Выбрать'}</span></button></div>
+ <div class="nav"><button class="btn" data-go="1" ${P.dirs.length?'':'disabled'}>Дальше: инструменты →</button></div>`}
+function tool(t){const on=P.plan.includes(t.id);return`<div class="tool ${on?'on':''}"><h4>${t.n}</h4><p>${t.t}</p>
+ <div class="tags">${isRec(t)?'<span class="tag rec">Рекомендуем по Вашей анкете</span>':''}${Object.keys(t.e).map(k=>`<span class="tag">↑ ${MN[k].toLowerCase()}</span>`).join('')}</div>
+ <div class="bt"><button class="btn add" data-t="${t.id}">${on?'✓ В плане':'Добавить в план'}</button>${t.demo?`<button class="btn quiet" data-demo="1">Поговорить с агентом</button>`:''}</div></div>`}
+function vTools(){
+ const groups=[{d:'base',n:'Фундамент',s:'Без этого остальные инструменты работают вполсилы'},...DIRS.filter(d=>P.dirs.includes(d.id)).map(d=>({d:d.id,n:d.n,s:d.gr}))];
+ return`<h2 class="vh">Соберите свой набор</h2><p class="vp">Добавляйте инструменты в план — справа сразу видно, как меняется индекс. Золотая метка — то, что закрывает боли из Вашей анкеты.</p>
+ <div class="nav" style="margin:0 0 6px"><button class="btn ghost" id="addRec">Добавить все рекомендованные</button></div>
+ ${groups.map(g=>`<div class="grp"><h3>${g.n}</h3><span>${g.s}</span></div><div class="tools">${T.filter(t=>t.d===g.d).sort((a,b)=>isRec(b)-isRec(a)).map(tool).join('')}</div>`).join('')}
+ <div class="nav"><button class="btn quiet" data-go="0">← Направления</button><button class="btn" data-go="2" ${P.plan.length?'':'disabled'}>Дальше: план и ТЗ →</button></div>`}
+const STG=[['Этап 1','Фундамент','Учёт, связь с клиентом, правила'],['Этап 2','Быстрый результат','Автоматизация и первые деньги'],['Этап 3','Рост','Поток, бренд, продукт и маржа']];
+function tzData(){
+ const a=P.a,{b,s}=proj();const d=new Date();const dt=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
+ return{a,b,s,dt,dirs:P.dirs.map(id=>DIRS.find(x=>x.id===id).n),stages:STG.map((g,i)=>({g,items:P.plan.filter(id=>TID[id].st===i+1).map(id=>TID[id].n)}))}}
+function tzText(){const{a,b,s,dt,dirs,stages}=tzData();const L=[];
+ L.push(`ТЗ EFFECT · ${a.company}`,`Дата: ${dt}`,`Контакт: ${a.name}, ${a.contact}`,'');
+ L.push('КОМПАНИЯ',`Сфера: ${a.sphere}`,`Сайт: ${a.site}`,`Продажи: ${a.managers}`,`Заявок в месяц: ${a.leads}`,`Источники: ${(a.sources||[]).join(', ')}`,`Учёт клиентов: ${a.crm}`,`Средний чек: ${a.check}`,'');
+ L.push('ЧТО БОЛИТ',...(a.pains||[]).map(p=>'— '+p),'');
+ L.push('ЦЕЛИ',`Направления: ${dirs.join(', ')}`,`Старт: ${P.start||'не указан'}`,'');
+ L.push('СОСТАВ РАБОТ');stages.forEach(x=>{if(x.items.length){L.push(`${x.g[0]} · ${x.g[1]}:`,...x.items.map(i=>'— '+i))}});L.push('');
+ L.push('МОДЕЛЬНЫЙ ЭФФЕКТ',`Индекс здоровья коммерции: ${ix(b)} → ${ix(s)}`);
+ MET.map(m=>({m,d:s[m.id]-b[m.id]})).sort((x,y)=>y.d-x.d).slice(0,4).forEach(x=>L.push(`— ${x.m.n}: ${Math.round(b[x.m.id]*100)} → ${Math.round(s[x.m.id]*100)}`));
+ if(P.wish)L.push('','ПОЖЕЛАНИЯ',P.wish);
+ return L.join('\n')}
+function vPlan(){
+ const{a,b,s,dt,dirs,stages}=tzData();
+ return`<h2 class="vh">План внедрения и ТЗ</h2><p class="vp">Порядок собран автоматически: сначала фундамент, потом быстрый результат, затем рост. Проверьте и отправьте ТЗ команде EFFECT.</p>
+ <div class="road">${stages.map(x=>`<div class="st"><b>${x.g[0]}</b><h4>${x.g[1]}</h4>${x.items.length?`<ul>${x.items.map(i=>`<li>${i}</li>`).join('')}</ul>`:`<span class="none">${x.g[2]} — не выбрано</span>`}</div>`).join('')}</div>
+ <div class="form"><label>Когда хотите начать<select id="fStart">${['','В этом месяце','В течение квартала','Пока изучаю варианты'].map(o=>`<option ${P.start===o?'selected':''} value="${o}">${o||'Выберите'}</option>`).join('')}</select></label>
+ <label class="full">Пожелания и комментарии<textarea id="fWish" placeholder="Например: важно сохранить текущую CRM; хотим запуститься до сезона">${esc(P.wish||'')}</textarea></label></div>
+ <article class="tz" id="tz"><h3>ТЗ · ${esc(a.company)}</h3><div class="sub">${dt} · ${esc(a.name)}, ${esc(a.contact)}</div>
+ <table><tbody>${[['Сфера',a.sphere],['Сайт',a.site],['Отдел продаж',a.managers],['Заявок в месяц',a.leads],['Источники',(a.sources||[]).join(', ')],['Учёт клиентов',a.crm],['Средний чек',a.check],['Направления',dirs.join(', ')],['Старт',P.start||'—']].map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1]||'—')}</td></tr>`).join('')}</tbody></table>
+ <h4>Что болит</h4><ul>${(a.pains||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+ <h4>Состав работ</h4>${stages.filter(x=>x.items.length).map(x=>`<p style="margin:6px 0 2px;font-weight:700">${x.g[0]} · ${x.g[1]}</p><ul>${x.items.map(i=>`<li>${i}</li>`).join('')}</ul>`).join('')}
+ <h4>Модельный эффект</h4><p style="margin:0">Индекс здоровья коммерции: <b>${ix(b)} → ${ix(s)}</b></p>
+ ${P.wish?`<h4>Пожелания</h4><p style="margin:0;white-space:pre-wrap">${esc(P.wish)}</p>`:''}</article>
+ <div class="send"><a class="btn" id="sendTg" href="#" target="_blank" rel="noopener" style="text-decoration:none">Отправить ТЗ в EFFECT</a><button class="btn ghost" id="copyTz">Скопировать ТЗ</button><span class="note" id="sNote" role="status"></span></div>
+ <p class="muted">ТЗ откроется в Telegram у Ярослава (@Yar_reznikov) — останется нажать «Отправить». Текст также копируется в буфер.</p>
+ <div class="nav"><button class="btn quiet" data-go="1">← Инструменты</button></div>`}
+function paintCab(){
+ const a=P.a;P.view=P.view||0;
+ $('cabT').textContent=`Кабинет роста · ${a.company}`;$('cabS').textContent=`${a.sphere} · ${a.managers} · ${a.leads} заявок в месяц`;
+ $('who').innerHTML=`<b>${esc(a.name)}</b> · ${esc(a.company)}`;
+ paintSteps();$('view').innerHTML=[vDirs,vTools,vPlan][P.view]();paintSide();
+ if(P.view===2){const tg=$('sendTg');const upd=()=>{tg.href='https://t.me/Yar_reznikov?text='+encodeURIComponent(tzText())};upd();
+  $('fStart').onchange=e=>{P.start=e.target.value;save();paintCab()};
+  $('fWish').onchange=e=>{P.wish=e.target.value;save();paintCab()};
+  const copy=()=>{const t=tzText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('sNote').textContent='ТЗ скопировано').catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('sNote').textContent='ТЗ скопировано'}catch(e){}ta.remove()})};
+  $('copyTz').onclick=copy;tg.onclick=()=>{upd();copy()};}}
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.dir){const d=b.dataset.dir;if(d==='all')P.dirs=P.dirs.length===3?[]:DIRS.map(x=>x.id);else P.dirs=P.dirs.includes(d)?P.dirs.filter(x=>x!==d):[...P.dirs,d];
+  P.plan=P.plan.filter(id=>TID[id].d==='base'||P.dirs.includes(TID[id].d));save();paintCab();const nb=document.querySelector(`[data-dir="${d}"]`);nb&&nb.focus();return}
+ if(b.dataset.t){const id=b.dataset.t;P.plan=P.plan.includes(id)?P.plan.filter(x=>x!==id):[...P.plan,id];save();const y=scrollY;paintCab();scrollTo(0,y);const nb=document.querySelector(`[data-t="${id}"]`);nb&&nb.focus({preventScroll:true});return}
+ if(b.dataset.go){P.view=+b.dataset.go;save();paintCab();scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+ if(b.dataset.demo){openDemo();return}
+ if(b.id==='addRec'){T.filter(t=>(t.d==='base'||P.dirs.includes(t.d))&&isRec(t)).forEach(t=>{if(!P.plan.includes(t.id))P.plan.push(t.id)});save();paintCab()}});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.st;if(i>=1&&!P.dirs.length)return;if(i===2&&!P.plan.length)return;P.view=i;save();paintCab()});
+$('toPlan').onclick=()=>{if(!P.dirs.length){P.view=0}else P.view=P.plan.length?2:1;save();paintCab();scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
+$('reset').onclick=()=>{if(!$('reset').dataset.c){$('reset').dataset.c=1;$('reset').textContent='Точно? Нажмите ещё раз';setTimeout(()=>{delete $('reset').dataset.c;$('reset').textContent='Начать заново'},3000);return}
+ P={a:{},done:false,dirs:[],plan:[],start:'',wish:'',step:0};save();location.hash='';route()};
+
+/* ===== Демо агента ===== */
+let dStep=0;const dlg=$('dlg'),dM=$('dM');
+function openDemo(){const s=sph();dStep=0;dM.innerHTML='';$('dT').textContent=`ИИ-продавец · ${P.a.company}`;dlg.classList.add('on');
+ agentSay(dM,s.demo[0]);dStep=1;$('dI').value='';$('dI').focus()}
+$('dF').onsubmit=e=>{e.preventDefault();const v=$('dI').value.trim();if(!v)return;bubble(dM,esc(v),'u');$('dI').value='';const s=sph();
+ if(dStep<s.demo.length){agentSay(dM,s.demo[dStep]);dStep++}
+ else{agentSay(dM,'Записал! Карточка клиента уже в CRM, менеджер получил задачу. <span style="color:var(--t3)">— Так выглядит заявка, обработанная за минуту в любое время суток.</span>')}};
+const closeD=()=>{dlg.classList.remove('on');const b=document.querySelector('[data-demo]');b&&b.focus()};
+$('dX').onclick=closeD;dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))closeD()});
+
+/* ===== Маршрут ===== */
+function route(){
+ const cab=location.hash==='#cabinet'&&P.done;
+ $('onb').hidden=cab;$('cab').hidden=!cab;
+ if(cab)paintCab();else{$('who').textContent='';startOnb()}}
+addEventListener('hashchange',route);
+if(P.done&&!location.hash)location.hash='cabinet';else route();
+}
+</script>
+</body>
+</html>
